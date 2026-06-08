@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+<title>Super Plumber Adventure</title>
+<link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- ============================================================
+       GAME ROOT
+       The canvas is where the game is drawn. All UI screens are
+       overlaid on top of it via absolute positioning.
+       ============================================================ -->
+  <div id="game-root">
+    <canvas id="game" width="960" height="540"></canvas>
+
+    <!-- HUD shown while playing -->
+    <div id="hud" class="hidden">
+      <div>❤️ <span id="hud-lives">3</span></div>
+      <div>🪙 <span id="hud-coins">0</span></div>
+      <div>💎 <span id="hud-gems">0</span></div>
+      <div>⭐ <span id="hud-score">0</span></div>
+      <div>Level <span id="hud-level">1</span></div>
+      <div id="hud-power"></div>
+      <button id="btn-pause" class="icon-btn">⏸</button>
+    </div>
+
+    <!-- Main Menu -->
+    <div id="menu-main" class="screen">
+      <h1>Super Plumber Adventure</h1>
+      <p class="subtitle">A 1000-level platforming journey</p>
+      <button data-action="play">▶ Play</button>
+      <button data-action="levels">🗺 Level Select</button>
+      <button data-action="settings">⚙ Settings</button>
+      <button data-action="leaderboard">🏆 Leaderboard</button>
+      <button data-action="achievements">🎖 Achievements</button>
+    </div>
+
+    <!-- Level Select -->
+    <div id="menu-levels" class="screen hidden">
+      <h2>Select Level</h2>
+      <div id="level-grid"></div>
+      <button data-action="back">⟵ Back</button>
+    </div>
+
+    <!-- Settings -->
+    <div id="menu-settings" class="screen hidden">
+      <h2>Settings</h2>
+      <label><input type="checkbox" id="set-music" checked /> Music</label>
+      <label><input type="checkbox" id="set-sfx" checked /> Sound Effects</label>
+      <label>Volume <input type="range" id="set-vol" min="0" max="1" step="0.05" value="0.5" /></label>
+      <label><input type="checkbox" id="set-touch" /> Force Touch Controls</label>
+      <button data-action="reset-progress">🗑 Reset Progress</button>
+      <button data-action="back">⟵ Back</button>
+    </div>
+
+    <!-- Leaderboard -->
+    <div id="menu-leaderboard" class="screen hidden">
+      <h2>Leaderboard (Top 10)</h2>
+      <ol id="leaderboard-list"></ol>
+      <button data-action="back">⟵ Back</button>
+    </div>
+
+    <!-- Achievements -->
+    <div id="menu-achievements" class="screen hidden">
+      <h2>Achievements</h2>
+      <ul id="achievements-list"></ul>
+      <button data-action="back">⟵ Back</button>
+    </div>
+
+    <!-- Pause -->
+    <div id="menu-pause" class="screen hidden">
+      <h2>Paused</h2>
+      <button data-action="resume">▶ Resume</button>
+      <button data-action="settings">⚙ Settings</button>
+      <button data-action="quit">⟵ Main Menu</button>
+    </div>
+
+    <!-- Game Over -->
+    <div id="menu-gameover" class="screen hidden">
+      <h2>Game Over</h2>
+      <p>Score: <span id="go-score">0</span></p>
+      <button data-action="retry">↻ Retry</button>
+      <button data-action="quit">⟵ Main Menu</button>
+    </div>
+
+    <!-- Victory -->
+    <div id="menu-victory" class="screen hidden">
+      <h2>Level Complete!</h2>
+      <p>Score: <span id="vc-score">0</span></p>
+      <button data-action="next">▶ Next Level</button>
+      <button data-action="quit">⟵ Main Menu</button>
+    </div>
+
+    <!-- Mobile touch controls -->
+    <div id="touch" class="hidden">
+      <div class="dpad">
+        <button data-key="ArrowLeft">◀</button>
+        <button data-key="ArrowRight">▶</button>
+      </div>
+      <div class="actions">
+        <button data-key="Space">⤒</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
